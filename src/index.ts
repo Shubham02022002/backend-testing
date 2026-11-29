@@ -1,3 +1,27 @@
-const sum = (a: number, b: number): number => a + b;
+class Calculator {
+  sum(a: number, b: number): number {
+    return a + b;
+  }
 
-module.exports = sum;
+  mul(a: number, b: number): number {
+    return a * b;
+  }
+
+  sub(a: number, b: number): number {
+    return a - b;
+  }
+
+  div(a: number, b: number): number {
+    return a / b;
+  }
+
+  mod(a: number, b: number): number {
+    return a % b;
+  }
+
+  pow(a: number, b: number): number {
+    return a ** b;
+  }
+}
+
+module.exports = Calculator;
