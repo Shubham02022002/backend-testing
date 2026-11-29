@@ -1,33 +1,34 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import request from "supertest";
+import { prismaMock, resetPrismaMock } from "../lib/__mocks__/prisma.js";
 
-vi.mock("../lib/prisma.js", () => ({
-  prisma: {
-    sum: {
-      create: vi.fn().mockResolvedValue({
-        id: 1,
-        a: 1,
-        b: 2,
-        result: 3,
-      }),
-    },
-  },
-}));
-
+vi.mock("../lib/prisma.js", async () => {
+  const { prismaMock } = await import("../lib/__mocks__/prisma.js");
+  return {
+    prisma: prismaMock,
+  };
+});
 import { app } from "../index.js";
 
-describe("POST /sum", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+beforeEach(() => {
+  resetPrismaMock();
+});
 
+describe("POST /sum", () => {
   it("Should return the sum of two numbers", async () => {
+    prismaMock.sum.create.mockResolvedValue({
+      id: 1,
+      a: 1,
+      b: 2,
+      result: 3,
+    });
     const res = await request(app).post("/sum").send({
       a: 1,
       b: 2,
     });
     expect(res.statusCode).toBe(200);
     expect(res.body.result).toBe(3);
+    expect(prismaMock.sum.create).toHaveBeenCalledOnce();
   });
   it("should return 411 if no inputs are provided", async () => {
     const res = await request(app).post("/sum").send({});
