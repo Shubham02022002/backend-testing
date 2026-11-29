@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import { sumInputSchema } from "./schemas/sumInputSchema.js";
+import { prisma } from "./lib/prisma.js";
 export const app = express();
 
 app.use(express.json());
@@ -7,7 +8,7 @@ app.get("/", (req: Request, res: Response) => {
   res.send("Hello, World!");
 });
 
-app.post("/sum", (req: Request, res: Response) => {
+app.post("/sum", async (req: Request, res: Response) => {
   if (!req.body.a || !req.body.b) {
     return res
       .status(411)
@@ -19,5 +20,12 @@ app.post("/sum", (req: Request, res: Response) => {
   }
   const { a, b } = parsedResponse.data;
   const result = a + b;
-  res.json({ result });
+  await prisma.sum.create({
+    data: {
+      a,
+      b,
+      result,
+    },
+  });
+  return res.status(200).json({ result });
 });

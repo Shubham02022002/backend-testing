@@ -1,8 +1,26 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import request from "supertest";
+
+vi.mock("../lib/prisma.js", () => ({
+  prisma: {
+    sum: {
+      create: vi.fn().mockResolvedValue({
+        id: 1,
+        a: 1,
+        b: 2,
+        result: 3,
+      }),
+    },
+  },
+}));
+
 import { app } from "../index.js";
 
 describe("POST /sum", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("Should return the sum of two numbers", async () => {
     const res = await request(app).post("/sum").send({
       a: 1,
