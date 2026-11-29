@@ -1,4 +1,5 @@
 import express, { type Request, type Response } from "express";
+import { sumInputSchema } from "./schemas/sumInputSchema.js";
 export const app = express();
 
 app.use(express.json());
@@ -7,7 +8,16 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.post("/sum", (req: Request, res: Response) => {
-  const { a, b } = req.body;
+  if (!req.body.a || !req.body.b) {
+    return res
+      .status(411)
+      .json({ message: "Please provide both a and b in the request body" });
+  }
+  const parsedResponse = sumInputSchema.safeParse(req.body);
+  if (!parsedResponse.success) {
+    return res.status(400).json({ error: "Invalid inputs" });
+  }
+  const { a, b } = parsedResponse.data;
   const result = a + b;
   res.json({ result });
 });
