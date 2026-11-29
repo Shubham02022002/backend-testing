@@ -1,29 +1,26 @@
 {
   "name": "backend-testing",
   "version": "1.0.0",
-  "description": "Express CRUD API for tasks",
-  "main": "dist/index.js",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "test": "jest",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "test:coverage": "jest --coverage"
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shubham02022002/backend-testing.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Shubham02022002/backend-testing/issues"
+  },
+  "homepage": "https://github.com/Shubham02022002/backend-testing#readme",
   "devDependencies": {
     "@jest/globals": "^30.5.2",
-    "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
-    "@types/supertest": "^7.2.1",
-    "jest": "^30.5.2",
-    "supertest": "^7.3.2",
-    "ts-jest": "^29.4.15",
-    "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "express": "^5.3.0"
+    "ts-jest": "^29.4.15"
   }
 }
