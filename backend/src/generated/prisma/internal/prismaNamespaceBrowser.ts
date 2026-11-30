@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Sum: 'Sum'
+  Sum: 'Sum',
+  Mul: 'Mul'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,6 +89,16 @@ export const SumScalarFieldEnum = {
 } as const
 
 export type SumScalarFieldEnum = (typeof SumScalarFieldEnum)[keyof typeof SumScalarFieldEnum]
+
+
+export const MulScalarFieldEnum = {
+  id: 'id',
+  a: 'a',
+  b: 'b',
+  result: 'result'
+} as const
+
+export type MulScalarFieldEnum = (typeof MulScalarFieldEnum)[keyof typeof MulScalarFieldEnum]
 
 
 export const SortOrder = {

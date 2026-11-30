@@ -10,4 +10,5 @@
  */
 export type * from './models/User.js'
 export type * from './models/Sum.js'
+export type * from './models/Mul.js'
 export type * from './commonInputTypes.js'

@@ -27,3 +27,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Sum = Prisma.SumModel
+/**
+ * Model Mul
+ * 
+ */
+export type Mul = Prisma.MulModel
