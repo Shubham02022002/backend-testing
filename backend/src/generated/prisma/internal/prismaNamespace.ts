@@ -398,7 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  Sum: 'Sum'
+  Sum: 'Sum',
+  Mul: 'Mul'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "sum"
+    modelProps: "user" | "sum" | "mul"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +567,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Mul: {
+      payload: Prisma.$MulPayload<ExtArgs>
+      fields: Prisma.MulFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MulFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MulFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        findFirst: {
+          args: Prisma.MulFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MulFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        findMany: {
+          args: Prisma.MulFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>[]
+        }
+        create: {
+          args: Prisma.MulCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        createMany: {
+          args: Prisma.MulCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MulCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>[]
+        }
+        delete: {
+          args: Prisma.MulDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        update: {
+          args: Prisma.MulUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        deleteMany: {
+          args: Prisma.MulDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MulUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MulUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>[]
+        }
+        upsert: {
+          args: Prisma.MulUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MulPayload>
+        }
+        aggregate: {
+          args: Prisma.MulAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMul>
+        }
+        groupBy: {
+          args: Prisma.MulGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MulGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MulCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MulCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -622,6 +697,16 @@ export const SumScalarFieldEnum = {
 } as const
 
 export type SumScalarFieldEnum = (typeof SumScalarFieldEnum)[keyof typeof SumScalarFieldEnum]
+
+
+export const MulScalarFieldEnum = {
+  id: 'id',
+  a: 'a',
+  b: 'b',
+  result: 'result'
+} as const
+
+export type MulScalarFieldEnum = (typeof MulScalarFieldEnum)[keyof typeof MulScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -840,6 +925,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   sum?: Prisma.SumOmit
+  mul?: Prisma.MulOmit
 }
 
 /* Types for Logging */
