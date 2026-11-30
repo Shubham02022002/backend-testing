@@ -18,16 +18,28 @@ describe("POST /sum", () => {
   it("Should return the sum of two numbers", async () => {
     prismaMock.sum.create.mockResolvedValue({
       id: 1,
-      a: 1,
-      b: 2,
+      a: 2,
+      b: 1,
       result: 3,
     });
+
+    vi.spyOn(prismaMock.sum, "create");
+
     const res = await request(app).post("/sum").send({
       a: 1,
       b: 2,
     });
+    expect(prismaMock.sum.create).toHaveBeenCalledWith({
+      data: {
+        a: 1,
+        b: 2,
+        result: 3,
+      },
+    });
+
     expect(res.statusCode).toBe(200);
-    expect(res.body.result).toBe(3);
+    expect(res.body.ans).toBe(3);
+    expect(res.body.id).toBe(1);
     expect(prismaMock.sum.create).toHaveBeenCalledOnce();
   });
   it("should return 411 if no inputs are provided", async () => {

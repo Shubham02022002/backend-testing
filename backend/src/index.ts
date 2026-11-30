@@ -20,12 +20,12 @@ app.post("/sum", async (req: Request, res: Response) => {
   }
   const { a, b } = parsedResponse.data;
   const result = a + b;
-  await prisma.sum.create({
+  const resp = await prisma.sum.create({
     data: {
       a,
       b,
       result,
     },
   });
-  return res.status(200).json({ result });
+  return res.status(200).json({ ans: resp.result, id: resp.id });
 });
